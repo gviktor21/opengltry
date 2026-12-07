@@ -23,6 +23,7 @@ GLTut1::~GLTut1() {
 	glfwTerminate();
 	delete this->window;
 	delete this->windowTitle;
+	delete this->shaderManager;
 }
 
 bool GLTut1::initGlfw() {
@@ -58,11 +59,16 @@ bool GLTut1::mainCycle() {
 		return false;
 	}
 
+	std::cout << glGetString(GL_VERSION) << std::endl;
+	std::cout << glGetString(GL_RENDERER) << std::endl;
+	installShaders();
+
 	while (!glfwWindowShouldClose(window)) {
 		glfwPollEvents();
 		glClearColor(0.5f, 0.5f, 0.8f, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT);
 		drawWithIndexedArray();
+		installShaders();
 		glfwSwapBuffers(window);
 	}
 	return true;
@@ -125,4 +131,37 @@ void GLTut1::drawWithIndexedArray() {
 	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 	glViewport(0, 0, this->width, this->height);
 	glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT,0);
+}
+void GLTut1::installShaders() {
+
+	GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
+	GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+
+	try {
+		//vertex shader
+		std::string shd1 = this->shaderManager->loadShaderStr("./shaders/vertx1.shader");
+		const char* shaderCode = shd1.c_str();
+		const char* adapter[1];
+		adapter[0] = shaderCode;
+		glShaderSource(vertexShader,1,adapter,0);
+
+		//fragment shader
+		std::string shd2 = this->shaderManager->loadShaderStr("./shaders/fragment1.shader");
+		const char* shaderCode2 = shd2.c_str();
+		adapter[0] = shaderCode2;
+		glShaderSource(fragmentShader, 1, adapter, 0);
+
+		shaderManager->compileShader(vertexShader);
+		shaderManager->compileShader(fragmentShader);
+		
+		GLuint program = glCreateProgram();
+		glAttachShader(program, vertexShader);
+		glAttachShader(program, fragmentShader);
+		shaderManager->linkProgram(program);
+		glUseProgram(program);
+
+	}catch (const FileNotFoundException& fne) {
+			std::cerr << "Shader not found" << std::endl;
+	}
+
 }

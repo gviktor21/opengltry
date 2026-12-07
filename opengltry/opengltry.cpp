@@ -2,13 +2,16 @@
 //
 
 #include <iostream>
+#include <filesystem>
 #include "GLTut1.h"
 #include <memory>
 
 const GLint WIDTH = 700, HEIGHT = 500;
 int main(){
+	std::cout << std::filesystem::current_path() << '\n';
 	std::unique_ptr<GLTut1> Gl1 = std::make_unique<GLTut1>(WIDTH, HEIGHT, "GLTut1");
 	Gl1->mainCycle();
+
 	return 0;
 }
 
