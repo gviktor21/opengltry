@@ -42,5 +42,7 @@ bool ShaderManager::linkProgram(GLuint program) {
 
 		std::cerr << "Program linking failed:\n"
 			<< infoLog << std::endl;
+		return false;
 	}
+	return true;
 }

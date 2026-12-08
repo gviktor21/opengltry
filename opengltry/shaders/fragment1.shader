@@ -1,6 +1,7 @@
 #version 330
 
 out vec4 out_color;
+in vec3 thecolour;
 void main(){
-	out_color = vec4(0.0f,1.0f,0.0f,1.0f);
+	out_color = vec4(thecolour,1.0f);
 }
