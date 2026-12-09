@@ -1,22 +1,8 @@
 #include "GLTut1.h"
 #include <iostream>
 
-bool GLTut1::createWindow() {
-	this->window = glfwCreateWindow(this->width, this->height, this->windowTitle, NULL, NULL);
-	if (!this->window) {
-		std::cout << "Window creation failed" << std::endl;
-		glfwTerminate();
-		return false;
-	}
 
-	glfwGetFramebufferSize(this->window, &this->bufferWidth, &this->bufferHeight);
-	glfwMakeContextCurrent(this->window);
-
-	return true;
-
-}
-
-GLTut1::GLTut1(const GLint w_width, const GLint w_height,const char* title) : width{ w_width }, height{ w_height }, windowTitle{title} {}
+GLTut1::GLTut1(const GLint w_width, const GLint w_height, const char* title) : GLTutBase{ w_width, w_height , title } {}
 
 GLTut1::~GLTut1() {
 	glfwDestroyWindow(this->window);
@@ -24,34 +10,6 @@ GLTut1::~GLTut1() {
 	delete this->window;
 	delete this->windowTitle;
 	delete this->shaderManager;
-}
-
-bool GLTut1::initGlfw() {
-
-	if (!glfwInit()) {
-		std::cout << "GLFW initialization failed" << std::endl;
-		glfwTerminate();
-		return false;
-	}
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
-	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-	glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
-	return true;
-}
-
-bool GLTut1::initGlew() {
-
-	glewExperimental = GL_TRUE;
-
-	if (glewInit() != GLEW_OK) {
-		std::cout << "Glew init failed" << std::endl;
-		glfwDestroyWindow(this->window);
-		glfwTerminate();
-		return false;
-	}
-	return true;
-	glViewport(0, 0, this->bufferWidth, this->bufferHeight);
 }
 
 bool GLTut1::mainCycle() {
@@ -62,7 +20,7 @@ bool GLTut1::mainCycle() {
 	std::cout << glGetString(GL_VERSION) << std::endl;
 	std::cout << glGetString(GL_RENDERER) << std::endl;
 	glEnable(GL_DEPTH_TEST);
-	installShaders();
+	installShaders("./shaders/vertx1.shader", "./shaders/fragment1.shader");
 	//setupBufferForIncrementalDraw();
 	while (!glfwWindowShouldClose(window)) {
 		glfwPollEvents();
@@ -168,37 +126,4 @@ void GLTut1::drawIncremental() {
 	glBufferSubData(GL_ARRAY_BUFFER, triangleByteSize * numTriangles, triangleByteSize,triangleCoords);
 	++numTriangles;
 	glDrawArrays(GL_TRIANGLES, 0, numTriangles * 3);
-}
-void GLTut1::installShaders() {
-
-	GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
-	GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-
-	try {
-		//vertex shader
-		std::string shd1 = this->shaderManager->loadShaderStr("./shaders/vertx1.shader");
-		const char* shaderCode = shd1.c_str();
-		const char* adapter[1];
-		adapter[0] = shaderCode;
-		glShaderSource(vertexShader,1,adapter,0);
-
-		//fragment shader
-		std::string shd2 = this->shaderManager->loadShaderStr("./shaders/fragment1.shader");
-		const char* shaderCode2 = shd2.c_str();
-		adapter[0] = shaderCode2;
-		glShaderSource(fragmentShader, 1, adapter, 0);
-
-		shaderManager->compileShader(vertexShader);
-		shaderManager->compileShader(fragmentShader);
-		
-		GLuint program = glCreateProgram();
-		glAttachShader(program, vertexShader);
-		glAttachShader(program, fragmentShader);
-		shaderManager->linkProgram(program);
-		glUseProgram(program);
-
-	}catch (const FileNotFoundException& fne) {
-			std::cerr << "Shader not found" << std::endl;
-	}
-
 }
