@@ -96,7 +96,7 @@ void GLTutBase::drawStuff() {
 	glDrawArrays(GL_TRIANGLES, 0, 6);
 }
 
-void GLTutBase::installShaders(const char* vertPath, const char* fragPath) {
+GLuint GLTutBase::installShaders(const char* vertPath, const char* fragPath) {
 
 	GLuint vertexShader = glCreateShader(GL_VERTEX_SHADER);
 	GLuint fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
@@ -123,6 +123,11 @@ void GLTutBase::installShaders(const char* vertPath, const char* fragPath) {
 		glAttachShader(program, fragmentShader);
 		shaderManager->linkProgram(program);
 		glUseProgram(program);
+
+		glDeleteShader(vertexShader);
+		glDeleteShader(fragmentShader);
+
+		return program;
 
 	}
 	catch (const FileNotFoundException& fne) {

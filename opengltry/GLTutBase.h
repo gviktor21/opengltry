@@ -2,6 +2,7 @@
 #include <GL/glew.h>
 #include <GLFW/glfw3.h>
 #include "ShaderManager.h"
+#include "glm.hpp"
 
 class GLTutBase {
 
@@ -17,7 +18,7 @@ protected:
 	bool createWindow();
 	bool initGlew();
 	bool initGlfw();
-	void installShaders(const char* vertPath, const char* fragPath);
+	GLuint installShaders(const char* vertPath, const char* fragPath);
 public:
 	GLTutBase(const GLint, const GLint, const char*);
 	~GLTutBase();
