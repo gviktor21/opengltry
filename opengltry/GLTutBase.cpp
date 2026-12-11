@@ -20,9 +20,6 @@ GLTutBase::GLTutBase(const GLint w_width, const GLint w_height, const char* titl
 GLTutBase::~GLTutBase() {
 	glfwDestroyWindow(this->window);
 	glfwTerminate();
-	delete this->window;
-	delete this->windowTitle;
-	delete this->shaderManager;
 }
 
 bool GLTutBase::initGlfw() {
@@ -122,7 +119,6 @@ GLuint GLTutBase::installShaders(const char* vertPath, const char* fragPath) {
 		glAttachShader(program, vertexShader);
 		glAttachShader(program, fragmentShader);
 		shaderManager->linkProgram(program);
-		glUseProgram(program);
 
 		glDeleteShader(vertexShader);
 		glDeleteShader(fragmentShader);

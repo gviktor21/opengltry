@@ -5,13 +5,19 @@
 #include <filesystem>
 #include "GLTut3d.h"
 #include <memory>
+#define _CRTDBG_MAP_ALLOC
+#include <cstdlib>
+#include <crtdbg.h>
 
 const GLint WIDTH = 700, HEIGHT = 500;
 int main(){
+#ifdef _DEBUG
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+#endif
 	std::cout << std::filesystem::current_path() << '\n';
 	std::unique_ptr<GLTut3d> Gl1 = std::make_unique<GLTut3d>(WIDTH, HEIGHT, "GLTut3d");
 	Gl1->mainCycle();
-
+	std::cout << "GLTut3d finished" << std::endl;
 	return 0;
 }
 

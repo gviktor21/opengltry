@@ -4,4 +4,5 @@
 namespace ShapeGenerator {
 	ShapeData getTriangle();
 	ShapeData makeCube();
+	ShapeData makeArrow();
 }

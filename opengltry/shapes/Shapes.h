@@ -19,8 +19,8 @@ struct ShapeData {
 		return numOfIndices * sizeof(GLushort);
 	}
 	void cleanUp() {
-		delete[] vertices;
-		delete[] indices;
+		delete [] vertices;
+		delete [] indices;
 		numOfIndices = numOfVertices = 0;
 	}
 };
